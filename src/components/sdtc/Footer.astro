@@ -1,6 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+const currentYear = new Date().getFullYear();
+
 const BOOK_URL = 'https://fareharbor.com/embeds/book/powaytrailcompany/items/';
 
 const navLinks = [
@@ -157,8 +159,11 @@ const navLinks = [
       style="border-color:rgba(255,255,255,0.1);font-size:11px;color:rgba(255,255,255,0.4);"
     >
       <span class="text-center sm:text-left"
-        >© 2026 Poway Equestrian Center. All rights reserved.<span class="hidden sm:inline"> · </span><span
-          class="block sm:inline whitespace-nowrap"
+        >© <span data-current-year>{currentYear}</span> Poway Equestrian Center. All rights reserved.<span
+          class="hidden sm:inline"
+        >
+          ·
+        </span><span class="block sm:inline whitespace-nowrap"
           >Website by <a
             href="https://geekycleantechnology.com"
             target="_blank"
@@ -196,3 +201,10 @@ const navLinks = [
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  // Keep the copyright year current even if the static site isn't rebuilt after New Year's.
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
